@@ -10,6 +10,7 @@
     const t = $derived(dictionaries[lang]);
     const other = $derived(lang === "ja" ? "en" : "ja");
     const pageUrl = { en: `${siteUrl}/`, ja: `${siteUrl}/ja/` } as const;
+    const ogImage = { en: `${siteUrl}/og.png`, ja: `${siteUrl}/og-ja.png` } as const;
 
     let scrolled = $state(false);
 </script>
@@ -29,7 +30,11 @@
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
     <meta property="og:url" content={pageUrl[lang]} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage[lang]} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.title} />
+    <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <header class:scrolled>

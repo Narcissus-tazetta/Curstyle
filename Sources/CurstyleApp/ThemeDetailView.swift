@@ -173,7 +173,8 @@ struct ThemeDetailView: View {
                     }
                     if let frames = maxFrames, frames > 1 {
                         StatusPill(
-                            text: L10n.text("アニメ {0} コマ", String(describing: frames)), systemImage: "film", tint: Brand.animation)
+                            text: L10n.text("アニメ {0} コマ", String(describing: frames)), systemImage: "film",
+                            tint: .secondary)
                     }
                     StatusPill(
                         text: L10n.text("{0} 種類", String(describing: entry.theme.cursors.count)),

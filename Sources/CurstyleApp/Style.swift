@@ -1,7 +1,7 @@
 import CursorKit
 import SwiftUI
 
-/// アプリの差し色。用途ごとに色を分ける: 適用は青、試す・選択はシアン、適用中の状態は緑、アニメ関連は紫。
+/// アプリの差し色。用途ごとに色を分ける: 適用は青、試す・選択はシアン、適用中の状態は緑。
 enum Brand {
     /// 適用ボタンの塗り。白い文字が読める濃さにしている。
     static let blue = Color(red: 0.18, green: 0.44, blue: 0.93)
@@ -9,15 +9,13 @@ enum Brand {
     static let cyan = Color(red: 0.243, green: 0.902, blue: 0.941)
     /// 白い記号を載せる塗り(アイコンタイル)用。
     static let deepCyan = Color(red: 0.03, green: 0.52, blue: 0.58)
-    static let deepViolet = Color(red: 0.45, green: 0.36, blue: 0.86)
 
     // 文字・線・記号用の色は、明るい背景で読めるようライトモードでは濃くする。
+    // ライト側は、カード(白 0.91 前後)に自色 14〜16% の下地を敷いた上でも 12pt の文字が 4.5:1 を超える濃さにしている。
     /// 試す・選択・ホバー・情報。
-    static let accent = adaptive(dark: (0.243, 0.902, 0.941), light: (0.03, 0.48, 0.53))
+    static let accent = adaptive(dark: (0.243, 0.902, 0.941), light: (0.03, 0.41, 0.45))
     /// 適用中の状態。
-    static let applied = adaptive(dark: (0.33, 0.85, 0.52), light: (0.10, 0.52, 0.26))
-    /// アニメ(コマ数・速さ)。
-    static let animation = adaptive(dark: (0.72, 0.63, 1.0), light: (0.42, 0.30, 0.82))
+    static let applied = adaptive(dark: (0.33, 0.85, 0.52), light: (0.08, 0.39, 0.20))
 
     private static func adaptive(
         dark: (CGFloat, CGFloat, CGFloat), light: (CGFloat, CGFloat, CGFloat)
